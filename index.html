@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Unique Visitor Tracker (Set-Based)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-neutral-50 flex items-center justify-center px-4">
+
+  <div class="w-full max-w-md bg-white/90 backdrop-blur-lg rounded-2xl shadow-2xl p-6 md:p-8">
+
+    <!-- Title -->
+    <h2 class="text-2xl font-bold text-center text-gray-800 mb-2">
+      Unique Visitor Tracker
+    </h2>
+    <p class="text-center text-sm text-gray-500 mb-6">
+      Set-Based Data Structure
+    </p>
+
+    <!-- Input and Err Msg -->
+    <input
+      type="text"
+      id="visitorInput"
+      placeholder="Enter Visitor ID / Email / IP"
+      class="w-full px-4 py-2 mb-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+    >
+    <p
+        id="errorMsg"
+        class="hidden text-red-600 text-sm font-medium mb-2 transition-opacity duration-300"
+    >
+        Please enter a Visitor ID before adding
+    </p>
+
+
+    <!-- Add New Visitor's Button -->
+    <button
+      onclick="addNewVisitor()"
+      class="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 rounded-lg transition mb-4"
+    >
+      Add Visitor
+    </button>
+
+    <!-- Count -->
+    <p
+      id="countDisplay"
+      class="text-center font-medium text-gray-700 mb-4"
+    >
+      Total Unique Visitors: 0
+    </p>
+
+    <!-- Visitor List -->
+    <h3 class="text-lg font-semibold text-gray-800 mb-2">
+      Visitor List
+    </h3>
+
+    <ul
+        id="visitorList"
+        class="rounded-lg max-h-40 overflow-y-auto text-sm text-gray-700 space-y-1">
+    </ul>
+
+    <!-- Navigation Button to contact App -->
+    <a
+      href="contactApp.html"
+      class="block text-center mt-6 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-lg transition"
+    >
+      Go to Contacts App
+    </a>
+  </div>
+
+<script>
+    class UniqueVisitorTracker {
+        constructor() {
+            this.visitors = new Set();
+        }
+
+        addVisitor(id) {
+            this.visitors.add(id);
+        }
+
+        count() {
+            return this.visitors.size;
+        }
+
+        allVisitors() {
+            return [...this.visitors];
+        }
+    }
+
+    const tracker = new UniqueVisitorTracker();
+
+    function addNewVisitor() {
+        const input = document.getElementById("visitorInput");
+        const errorMsg = document.getElementById("errorMsg");
+        const id = input.value.trim();
+
+        // Error display
+        if (id === "") {
+            errorMsg.classList.remove("hidden");
+
+            // hide after 5 seconds
+            setTimeout(() => {
+                errorMsg.classList.add("hidden");
+            }, 5000);
+            return;
+        }
+
+        tracker.addVisitor(id);
+        input.value = "";
+
+        updateDisplay();
+    }
+
+    function updateDisplay() {
+        document.getElementById("countDisplay").textContent =
+            "Total Unique Visitors: " + tracker.count();
+
+        const list = document.getElementById("visitorList");
+        list.innerHTML = "";
+        if (tracker.count() > 0) {
+            list.classList.add("bg-gray-100", "p-3");
+        } else {
+            list.classList.remove("bg-gray-100", "p-3");
+        }
+
+        tracker.allVisitors().forEach(visitor => {
+            const li = document.createElement("li");
+            li.textContent = visitor;
+            list.appendChild(li);
+        });
+    }
+</script>
+</body>
+</html>
